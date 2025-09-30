@@ -1,0 +1,7 @@
+# models:
+#   - name: dim_tribunal
+#     tests:
+#       - unique:
+#           column_name: sk_tribunal
+#       - not_null:
+#           column_name: cod_tribunal

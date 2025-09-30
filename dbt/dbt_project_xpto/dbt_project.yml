@@ -1,0 +1,37 @@
+name: 'dbt_project'
+version: '1.0.0'
+
+profile: 'dbt_project'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+quoting:
+  database: true
+  schema: false
+  identifier: true
+
+models:
+  dbt_project:
+    marts:
+      +schema: dw
+      description: "Dimensional and fact tables for analytics"
+
+    staging:
+      +schema: stg
+      description: "Staged data from source systems"
+
+seeds:
+  dbt_project:
+    schema: "raw_seeds"
+    estado:
+      file: "estado.csv"
+      quote_columns: false
+    sistema:
+      file: "sistema.csv"
+      quote_columns: false

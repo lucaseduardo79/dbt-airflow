@@ -1,0 +1,307 @@
+version: 2
+
+sources:
+  - name: staging  
+    schema: stg 
+    tables:
+      - name: stg_operacao
+        description: "Tabela staging para carregar dados de operações antes de serem transformados."
+      - name: stg_pessoa
+        description: "Tabela staging para carregar dados de pessoas."
+      - name: stg_processo
+        description: "Tabela staging para carregar dados de processos judiciais."
+      - name: stg_squad
+        description: "Tabela staging para carregar dados das squads associadas."
+      - name: stg_tribunal
+        description: "Tabela staging para carregar dados dos tribunais."
+      - name: stg_tipo_compra
+        description: "Tabela staging para carregar tipos de compras realizadas."
+      - name: stg_tipo_credito
+        description: "Tabela staging para carregar os tipos de crédito disponíveis no sistema."
+      - name: stg_natureza_credito
+        description: "Tabela staging para carregar dados sobre a natureza dos créditos."
+      - name: stg_estado
+        description: "Tabela staging para carregar informações relacionadas aos estados."
+      - name: stg_hora
+        description: "Tabela staging para carregar informações relacionadas a horários."
+      - name: stg_calendario
+        description: "Tabela staging para carregar dados de calendário."
+      - name: stg_sistema
+        description: "Tabela staging para carregar informações dos sistemas."
+      - name: stg_usuario
+        description: "Tabela staging para carregar informações dos usuários do sistema."
+      - name: stg_status
+        description: "Tabela staging para carregar dados dos status do sistema."
+      - name: stg_email
+        description: "Tabela staging para carregar os emails das pessoas,dados provindo do Sisxpto"
+      - name: stg_telefone
+        description: "Tabela staging para carregar os telefones das pessoas,dados provindo do Sisxpto, expurgando telefones presentes nas listas de engano e restritivo"
+      - name: stg_endereco
+        description: "Tabela staging para carregar os endereços das pessoas,dados provindo do Sisxpto"
+      - name: stg_fto_processo_integrado_rpa
+        description: "Tabela staging para consolidar dados transacionais dos processos e operações antes de transformações."
+      - name: stg_regional
+        description: "Tabela staging para carregar as regionais de trabalho dos negociadores."
+      - name: stg_esfera
+        description: "Tabela staging para carregar as esferas governamentais."
+      - name: stg_orgao_pagador
+        description: "Tabela staging para carregar os orgãos pagadores, dados provindos do sisxpto, verificando por meio dos processos que já passaram da minuta."
+      - name: stg_fto_hist_status_processo_crm
+        description: "Tabela staging para consolidar dados transacionais referentes as alterações de status do processo, tendo esse como fonte a CRM."
+      - name: stg_enri_hist_solicitacao_fornecedor
+        description: "Tabela que armazena o historico de solicitação de enriquecimento aos fornecedores."
+      - name: stg_enri_hist_telefone
+        description: "Tabela que armazena os telefones retornados pelos birôs ao ser solicitado o enriquecimento."
+      - name: stg_telefones_lemit
+        description: "Tabela staging que armazena os telefones enriquecidos pela lemit, criada apenas para termos condições de separar tais contatos nas bases de campanha, 
+                      conforme nos solicitaram."
+      - name: stg_importacao
+        description: "Tabela staging que armazena os dados de importacação dos precatórios."
+      - name: stg_item_importacao
+        description: "Tabela staging que armazena os dados dos valors de cada coluna da raspagem dos precatórios."
+      - name: stg_ods_importacao
+        description: "Tabela staging que armazena os dados de importacao dos precatórios."
+      - name: stg_ods_historico_ligacao
+        description: "Tabela staging que integra e estrutura os dados de ligações realizadas e recebidas, unificando informações de usuário, neotel e tabulações para análises de atendimento."
+        columns:
+          - name: usuario_id
+            description: "Identificador do usuário responsável pela ligação."
+          - name: usuario_email
+            description: "Endereço de e-mail do usuário."
+          - name: usuario_nome
+            description: "Nome do usuário."
+          - name: usuario_neotel_id
+            description: "Identificador do usuário na Neotel."
+          - name: usuario_ramal
+            description: "Ramal telefônico do usuário."
+
+          - name: ligacao_id
+            description: "Identificador único da ligação."
+          - name: ligacao_lead_nome
+            description: "Nome do lead relacionado à ligação."
+          - name: ligacao_lead_telefone
+            description: "Telefone do lead relacionado à ligação."
+          - name: ligacao_lead_id
+            description: "Identificador do lead relacionado à ligação."
+          - name: ligacao_gravacao_id
+            description: "Identificador da gravação da ligação."
+          - name: ligacao_observacao
+            description: "Observações registradas sobre a ligação."
+          - name: ligacao_neotel_chamada_id
+            description: "Identificador da chamada na Neotel."
+          - name: ligacao_campanha
+            description: "Nome da campanha associada à ligação."
+          - name: ligacao_inicio_chamada
+            description: "Data e hora de início da chamada."
+          - name: ligacao_termino_chamada
+            description: "Data e hora de término da chamada."
+          - name: ligacao_subtabulacao
+            description: "Subcategoria de tabulação da ligação."
+
+          - name: tabulacao_descricao
+            description: "Descrição da tabulação atribuída à ligação."
+
+          - name: neotel_chamada_id
+            description: "Identificador da chamada no sistema Neotel."
+          - name: neotel_nome_campanha
+            description: "Nome da campanha conforme registrado na Neotel."
+          - name: neotel_campanha_id
+            description: "Identificador da campanha na Neotel."
+          - name: neotel_status
+            description: "Status da chamada conforme Neotel."
+          - name: neotel_sub_status
+            description: "Substatus da chamada conforme Neotel."
+          - name: neotel_telefone
+            description: "Número de telefone registrado na Neotel."
+          - name: neotel_tipo_discador
+            description: "Tipo de discador utilizado na chamada (Ativo, Receptivo, etc.)."
+
+          - name: dw_categoria_comercial
+            description: "Categoria comercial do usuário conforme a dimensão de usuários."
+          - name: dw_tipo_hunter
+            description: "Classificação do tipo de hunter do usuário."
+          - name: dw_tipo_usuario
+            description: "Tipo de usuário (PROSPECT ou NEGOCIADOR)."
+      - name: stg_advogado_coordenador_twt
+        description: "Tabela que contêm a listagem de advogados e coordenadores responsáveis pelos processos integrados ao twt, pesquisa por esfera e estado."
+      - name: stg_historico_ligacao
+        description: "Staging da tabela de histórico de ligações da telefonia."
+        columns:
+          - name: id
+            description: "Identificador da ligação."
+          - name: lead_id
+            description: "Identificador do lead."
+          - name: data_fim
+            description: "Data de término da ligação."
+          - name: campanha
+            description: "Nome da campanha associada."
+          - name: lead_nome
+            description: "Nome do lead."
+          - name: usuario_id
+            description: "ID do usuário que realizou a ligação."
+          - name: data_inicio
+            description: "Data de início da ligação."
+          - name: id_gravacao
+            description: "ID da gravação da ligação."
+          - name: observacao
+            description: "Observações relacionadas à ligação."
+          - name: tabulacao_id
+            description: "ID da tabulação aplicada."
+          - name: data_cadastro
+            description: "Data de cadastro do registro."
+          - name: lead_telefone
+            description: "Telefone do lead."
+          - name: precatorio_id
+            description: "ID do precatório associado."
+          - name: sub_tabulacao
+            description: "Subcategoria da tabulação aplicada."
+          - name: data_alteracao
+            description: "Data da última alteração do registro."
+          - name: lead_documento
+            description: "Documento do lead."
+          - name: direcao_chamada
+            description: "Direção da chamada (ativa ou receptiva)."
+          - name: data_agendamento
+            description: "Data de agendamento da próxima ação."
+          - name: neotel_chamada_id
+            description: "ID da chamada na Neotel."
+          - name: distribuicao_antecipada
+            description: "Indica se houve distribuição antecipada."
+          - name: pendente_download_gravacao
+            description: "Indica se o download da gravação está pendente."
+
+      - name: stg_historico_ligacoes_neotel
+        description: "Staging da tabela de histórico de ligações da Neotel."
+        columns:
+          - name: id
+            description: "Identificador da ligação."
+          - name: base_id
+            description: "Identificador da base de origem."
+          - name: cidade
+            description: "Cidade associada ao lead ou ligação."
+          - name: status
+            description: "Status da ligação."
+          - name: gravacao
+            description: "Caminho ou ID da gravação."
+          - name: telefone
+            description: "Telefone utilizado na ligação."
+          - name: chamada_id
+            description: "Identificador da chamada."
+          - name: sub_status
+            description: "Substatus da ligação."
+          - name: campanha_id
+            description: "ID da campanha."
+          - name: localidade
+            description: "Localidade associada."
+          - name: crm_neotel_id
+            description: "ID do CRM na Neotel."
+          - name: data_cadastro
+            description: "Data de cadastro do registro."
+          - name: nome_campanha
+            description: "Nome da campanha associada."
+          - name: tipo_discador
+            description: "Tipo de discador utilizado."
+          - name: data_fim_ligacao
+            description: "Data de término da ligação."
+          - name: usuario_neotel_id
+            description: "ID do usuário na Neotel."
+          - name: data_inicio_ligacao
+            description: "Data de início da ligação."
+          - name: id_integracao_neotel
+            description: "ID da integração com a Neotel."
+
+      - name: stg_tabulacao
+        description: "Staging da tabela de tabulações utilizadas em chamadas."
+        columns:
+          - name: id
+            description: "ID da tabulação."
+          - name: ativo
+            description: "Indica se a tabulação está ativa."
+          - name: descricao
+            description: "Descrição da tabulação."
+          - name: data_cadastro
+            description: "Data de cadastro da tabulação."
+          - name: data_alteracao
+            description: "Data da última alteração."
+          - name: tabulacao_neotel_id
+            description: "ID correspondente na Neotel."
+          - name: possui_sub_tabulacao
+            description: "Indica se possui subtabulação."
+          - name: permite_tabular_sem_lead
+            description: "Indica se pode tabular sem lead."
+          - name: permite_tabular_sem_processo
+            description: "Indica se pode tabular sem processo."
+
+      - name: stg_tabulacao_azure_ad
+        description: "Staging da tabela de associação de tabulação ao Azure AD."
+        columns:
+          - name: id
+            description: "Identificador do registro."
+          - name: tabulacao_id
+            description: "ID da tabulação associada."
+          - name: descricao_azure_ad
+            description: "Descrição da tabulação no Azure AD."
+
+      - name: stg_usuario_telefonia
+        description: "Staging da tabela de usuários da telefonia."
+        columns:
+          - name: id
+            description: "ID do usuário."
+          - name: nome
+            description: "Nome do usuário."
+          - name: email
+            description: "E-mail do usuário."
+          - name: ramal
+            description: "Ramal de atendimento."
+          - name: data_cadastro
+            description: "Data de cadastro do usuário."
+          - name: data_alteracao
+            description: "Data da última alteração do registro."
+          - name: usuario_neotel_id
+            description: "ID do usuário na Neotel."
+          - name: usuario_neotel_senha
+            description: "Senha criptografada ou token na Neotel." 
+
+      - name: stg_fornecedor_integracaocnd
+        description: "Tabela staging que armazena os dados de fornecedores de cnds."
+        columns:
+        - name: id
+          description: "Id Fornecedor"
+        - name: nome
+          description: "Nome Fornecedor"
+        - name: ativo
+          description: "ativo ou não"
+        - name: datacadastro
+          description: "data de cadastro do Fornecedor"
+        - name: dataalteracao
+          description: "data da alteração do cadastro"
+
+      - name: stg_solicitacaodocumento_integracaocnd
+        description: "Tabela staging que armazena os dados das solicitações de CNDS"
+        columns:
+        - name: id
+          description: "Id solicitação"
+        - name: ativo
+          description: "ativo ou não"
+        - name: sistemaid
+          description: "ID do Sistema solicitante"
+        - name: documentoid
+          description: "ID do documento"
+        - name: datacadastro
+          description: "data de cadastro do documento"
+        - name: fornecedorid
+          description: "ID do Fornecedor"
+        - name: usuarioemail
+          description: "email do usuario solicitante"          
+        - name: dataalteracao
+          description: "data de alteração do cadastro"          
+        - name: chavefornecedor
+          description: "chave fornecedor"          
+        - name: datafinalizacao
+          description: "data finalização da solicitação"          
+        - name: statussolicitacao
+          description: "status da solicitação"          
+        - name: tentativasnotificacao
+          description: "tentativas de notificação"    
+        - name: tentativassolicitacao
+          description: "tentativas de solicitação"

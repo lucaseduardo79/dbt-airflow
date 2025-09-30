@@ -1,0 +1,46 @@
+trigger:
+- none
+
+parameters:
+  - name: s3BucketDag
+    type: string
+    default: 's3://xpto-dags-airflow-hml/dags'
+    values:
+      - 's3://xpto-dags-airflow-hml/dags'
+      - 's3://xpto-dags-airflow-prd/dags'
+  - name: s3BucketDbt
+    type: string
+    default: 's3://xpto-dags-airflow-hml/dbt'
+    values:
+      - 's3://xpto-dags-airflow-hml/dbt'
+      - 's3://xpto-dags-airflow-prd/dbt'
+
+stages:    
+- stage: DeployDag
+  jobs:
+    - job: DeployDag
+      pool:
+        vmImage: ubuntu-latest
+      steps:
+      - task: AWSCLI@1
+        displayName: Start deploy in S3 DAG
+        inputs:
+          awsCredentials: 'AWS'
+          regionName: 'us-east-1'
+          awsCommand: 's3'
+          awsSubCommand: 'sync'
+          awsArguments: "dags/ ${{ parameters.s3BucketDag }} --exclude '*' --include '*.py' --exclude 'dag_fetcher.py' --delete"
+- stage: DeployDBT
+  jobs:
+    - job: DeployDBT
+      pool:
+        vmImage: ubuntu-latest
+      steps:
+      - task: AWSCLI@1
+        displayName: Start deploy in S3 DBT
+        inputs:
+          awsCredentials: 'AWS'
+          regionName: 'us-east-1'
+          awsCommand: 's3'
+          awsSubCommand: 'sync'
+          awsArguments: "dbt/ ${{ parameters.s3BucketDbt }} --delete"

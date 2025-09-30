@@ -1,0 +1,182 @@
+version: 2
+
+sources:
+  - name: seed  
+    schema: raw_seeds 
+    tables:
+      - name: hora
+        description: |
+          Esta tabela contém informações relacionadas a horários, ela é utilizada para normalizar e fornecer os dados de hora de forma estruturada para análise.
+          Os dados foram carregados de um arquivo CSV utilizando o recurso `seeds` do dbt.
+        columns:
+          - name: id_hora
+            description: |
+              Identificador único para cada registro de hora. Utilizado como chave primária da tabela.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: Horario24
+            description: |
+              Representação do horário em formato de 24 horas (HH:MM:SS).
+            data_tests:
+              - not_null
+
+          - name: Horario12
+            description: |
+              Representação do horário em formato de 12 horas (HH:MM:SS AM/PM).
+            data_tests:
+              - not_null
+
+          - name: HoraInicio
+            description: |
+              Hora de início do período (em formato de 24 horas).
+            data_tests:
+              - not_null
+
+          - name: MinutoInicio
+            description: |
+              Minuto de início do período (valor de 0 a 59).
+            data_tests:
+              - not_null
+
+          - name: Hora
+            description: |
+              A hora do momento, sem considerar os minutos e segundos (em formato de 24 horas).
+            data_tests:
+              - not_null
+
+          - name: Minuto
+            description: |
+              O minuto do momento, representado como valor de 0 a 59.
+            data_tests:
+              - not_null
+
+          - name: Segundo
+            description: |
+              O segundo do momento, representado como valor de 0 a 59.
+            data_tests:
+              - not_null
+
+          - name: Periodo
+            description: |
+              Período do dia, como 'AM' ou 'PM', associado ao horário em formato de 12 horas.
+            data_tests:
+              - not_null
+
+          - name: Turno
+            description: |
+              Representa o turno associado ao horário (Ex: 'Manhã', 'Tarde', 'Noite', 'Madrugada').
+            data_tests:
+              - not_null
+
+      - name: estado
+        description: |
+          Tabela contendo informações sobre estados brasileiros. 
+          Inclui colunas para identificação, siglas, nomes formatados e nomes normalizados para atender diferentes necessidades de visualização e exibição.
+        columns:
+          - name: id_estado
+            description: Identificador único de cada estado.
+            data_tests:
+              - unique
+              - not_null
+
+          - name: UF
+            description: Sigla do estado (Ex - SP, RJ, MG).
+            data_tests:
+              - not_null
+
+          - name: nome
+            description: |
+              Nome do estado em letras minúsculas e sem acentuação. 
+              Utilizado principalmente para renderização de mapas em ferramentas de DataViz.
+            data_tests:
+              - not_null
+
+          - name: nome_formatado
+            description: |
+              Nome do estado formatado com acentuação e a primeira letra maiúscula. 
+              Usado para exibição em painéis e relatórios.
+            data_tests:
+              - not_null
+
+      - name: tipo_compra
+        description: |
+          Tabela contendo os diferentes tipos de compra.
+          Dados provindo de um arquivo csv, de acordo com enum no código do sisxpto. 
+        columns:
+          - name: id
+            description: Identificador do tipo de compra.
+          - name: descricao
+            description: |
+              Descrição do tipo de compra. 
+
+      - name: natureza_compra
+        description: |
+          Tabela contendo as diferentes naturezas de compra.
+          Dados provindo de um arquivo csv, de acordo com enum no código do sisxpto. 
+        columns:
+          - name: id
+            description: Identificador da natureza de compra.
+          - name: descricao
+            description: |
+              Descrição da natureza de compra. 
+
+      - name: tipo_credito
+        description: |
+          Tabela contendo os diferentes tipos de crédito.
+          Dados provindo de um arquivo csv, de acordo com enum no código do sisxpto. 
+        columns:
+          - name: id
+            description: Identificador do tipo de crédito.
+          - name: descricao
+            description: |
+              Descrição do tipo de crédito
+      
+      - name: calendario
+
+      - name: sistema
+
+      - name: regional
+        description: |
+          Tabela contendo as regionais, conforme definição de atuação dos negociadores da xpto.
+          Dados provindo de um arquivo csv. 
+        columns:
+          - name: id
+            description: Identificador da regional.
+          - name: descricao
+            description: |
+              Descrição da regional coforme definição da xpto (A,B,C,D).
+      
+      - name: projecao_liquido_receber
+        description: |
+          Tabela contendo a relação entre a esfera de atuação (Federal, Estadual e Municipal) e os estados da federação,
+          com os respectivos percentuais para projeção do valor Liquido a receber.
+          Dados provenientes de um arquivo CSV.
+
+        columns:
+          - name: cod_esfera
+            description: |
+              Código identificador da esfera:
+              0 = Federal
+              1 = Estadual
+              2 = Municipal
+
+          - name: dsc_esfera
+            description: |
+              Descrição textual da esfera correspondente ao campo `cod_esfera`.
+
+          - name: cod_estado
+            description: |
+              Código do estado. Valor -1 indica que o dado não está associado a nenhum estado específico.
+
+          - name: uf
+            description: |
+              Sigla da unidade federativa (UF). Valor -1 indica ausência de associação com estado.
+
+          - name: percent_p_oficio
+            description: |
+              Percentual a ser multiplicado pelo valor liquido oficio, na construção do valor liquido a receber projetado 
+          - name: percent_p_acordo
+            description: |
+              Percentual a ser multiplicado pelo valor de acrodo direto, na construção do valor liquido a receber projetado 

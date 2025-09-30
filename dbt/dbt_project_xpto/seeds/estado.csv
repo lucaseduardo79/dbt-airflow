@@ -1,0 +1,28 @@
+id_estado,UF,nome,nome_formatado
+1,AC,acre,Acre
+2,AL,alagoas,Alagoas
+3,AP,amapa,Amapá
+4,AM,amazonas,Amazonas
+5,BA,bahia,Bahia
+6,CE,ceara,Ceará
+7,DF,distrito federal,Distrito Federal
+8,ES,espirito santo,Espírito Santo
+9,GO,goias,Goiás
+10,MA,maranhao,Maranhão
+11,MT,mato grosso,Mato Grosso
+12,MS,mato grosso do sul,Mato Grosso do Sul
+13,MG,minas gerais,Minas Gerais
+14,PA,para,Pará
+15,PB,paraiba,Paraíba
+16,PR,parana,Paraná
+17,PE,pernambuco,Pernambuco
+18,PI,piaui,Piauí
+19,RJ,rio de janeiro,Rio de Janeiro
+20,RN,rio grande do norte,Rio Grande do Norte
+21,RS,rio grande do sul,Rio Grande do Sul
+22,RO,rondonia,Rondônia
+23,RR,roraima,Roraima
+24,SC,santa catarina,Santa Catarina
+25,SP,sao paulo,São Paulo
+26,SE,sergipe,Sergipe
+27,TO,tocantins,Tocantins

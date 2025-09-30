@@ -1,0 +1,463 @@
+version: 2
+
+sources:
+  - name: dw
+    schema: dw
+    tables:
+      - name: dim_pessoa
+        description: "Dimension table storing user information"
+        columns:
+          - name: sk_pessoa
+            description: "Primary key"
+          - name: nome
+            description: "Full name"
+          - name: tipo
+            description: "Type of person"
+          - name: documento
+            description: "Identification document"
+
+      - name: dim_estado
+        description: "Dimension table storing state/region information"
+        columns:
+          - name: sk_estado
+            description: "Primary key"
+          - name: nome
+            description: "State name"
+          - name: sigla
+            description: "State abbreviation"
+          - name: regiao
+            description: "Region name"
+
+      - name: dim_sistema
+        description: "Dimension table storing system information"
+        columns:
+          - name: sk_sistema
+            description: "Primary key"
+          - name: nome
+            description: "System name"
+          - name: descricao
+            description: "System description"
+
+      - name: dim_pessoa
+        description: "Dimensão que armazena informações sobre pessoas."
+        columns:
+          - name: sk_pessoa
+            description: "Chave primária da tabela."
+          - name: cod_pessoa
+            description: "Código único da pessoa."
+          - name: nome
+            description: "Nome completo da pessoa."
+          - name: tipo_pessoa
+            description: "Tipo da pessoa (ex: Física, Jurídica)."
+          - name: documento
+            description: "Documento de identificação da pessoa."
+
+      - name: dim_estado
+        description: "Dimensão que armazena informações sobre estados."
+
+      - name: dim_processo
+        description: "Dimensão que armazena informações sobre os processos judiciais."
+        columns:
+          - name: sk_processo
+            description: "Chave primária da tabela."
+          - name: cod_processo
+            description: "Código único do processo."
+          - name: num_processo
+            description: "Número do processo judicial."
+          - name: num_precatorio
+            description: "Número do precatório associado ao processo."
+          - name: ano_vencimento
+            description: "Ano de vencimento do precatório."
+          - name: dsc_ativo
+            description: "Descrição do status do ativo (ativo ou inativo)." 
+
+      - name: dim_calendario
+        description: "Tabela que contém informações de calendário, incluindo datas e suas subdivisões."
+        columns:
+          - name: sk_calendario
+            description: "Índice da data"
+          - name: data
+            description: "Data completa"
+          - name: data_offset
+            description: "Offset para a data"
+          - name: data_nome_atual
+            description: "Nome atual da data"
+          - name: ano_num
+            description: "Número do ano"
+          - name: ano_inicio
+            description: "Início do ano"
+          - name: ano_fim
+            description: "Fim do ano"
+          - name: ano_indice
+            description: "Índice do ano"
+          - name: ano_descrescente_nome
+            description: "Nome do ano em ordem decrescente"
+          - name: ano_descrescente_num
+            description: "Número do ano em ordem decrescente"
+          - name: ano_fiscal
+            description: "Ano fiscal"
+          - name: ano_offset
+            description: "Offset do ano"
+          - name: ano_nome_atual
+            description: "Nome atual do ano"
+          - name: dia_do_mes_num
+            description: "Número do dia no mês"
+          - name: dia_do_ano_num
+            description: "Número do dia no ano"
+          - name: dia_da_semana_num
+            description: "Número do dia na semana"
+          - name: dia_da_semana_nome
+            description: "Nome do dia na semana"
+          - name: dia_da_semana_nome_abrev
+            description: "Nome abreviado do dia na semana"
+          - name: dia_da_semana_nome_iniciais
+            description: "Nome com iniciais do dia na semana"
+          - name: mes_num
+            description: "Número do mês"
+          - name: mes_nome
+            description: "Nome completo do mês"
+          - name: mes_nome_abrev
+            description: "Nome abreviado do mês"
+          - name: mes_nome_iniciais
+            description: "Nome com iniciais do mês"
+          - name: mes_ano_num
+            description: "Número do ano no mês"
+          - name: mes_ano_nome
+            description: "Nome do ano no mês"
+          - name: mes_dia_num
+            description: "Número do dia no mês"
+          - name: mes_dia_nome
+            description: "Nome do dia no mês"
+          - name: mes_inicio
+            description: "Início do mês"
+          - name: mes_fim
+            description: "Fim do mês"
+          - name: mes_indice
+            description: "Índice do mês"
+          - name: mes_offset
+            description: "Offset do mês"
+          - name: mes_nome_atual
+            description: "Nome atual do mês"
+          - name: mes_nome_abrev_atual
+            description: "Nome abreviado atual do mês"
+          - name: mes_ano_nome_atual
+            description: "Nome atual do ano no mês"
+          - name: trimestre_num
+            description: "Número do trimestre"
+          - name: trimestre_inicio
+            description: "Início do trimestre"
+          - name: trimestre_fim
+            description: "Fim do trimestre"
+          - name: trimestre_ano_num
+            description: "Número do ano no trimestre"
+          - name: trimestre_ano_nome
+            description: "Nome do ano no trimestre"
+          - name: trimestre_indice
+            description: "Índice do trimestre"
+          - name: trimestre_offset
+            description: "Offset do trimestre"
+          - name: trimestre_ano_nome_atual
+            description: "Nome atual do ano no trimestre"
+          - name: semana_iso_num
+            description: "Número da semana ISO"
+          - name: ano_iso_num
+            description: "Número do ano ISO"
+          - name: semana_iso_ano_num
+            description: "Número do ano ISO na semana"
+          - name: semana_iso_ano_nome
+            description: "Nome do ano ISO na semana"
+          - name: semana_iso_inicio
+            description: "Início da semana ISO"
+          - name: semana_iso_fim
+            description: "Fim da semana ISO"
+          - name: semana_iso_indice
+            description: "Índice da semana ISO"
+          - name: semana_iso_offset
+            description: "Offset da semana ISO"
+          - name: semana_iso_ano_nome_atual
+            description: "Nome atual do ano ISO na semana"
+          - name: semana_num
+            description: "Número da semana"
+          - name: semana_ano_num
+            description: "Número do ano na semana"
+          - name: semana_ano_nome
+            description: "Nome do ano na semana"
+          - name: semana_inicio
+            description: "Início da semana"
+          - name: semana_fim
+            description: "Fim da semana"
+          - name: semana_periodo
+            description: "Período da semana"
+          - name: semana_indice
+            description: "Índice da semana"
+          - name: semana_offset
+            description: "Offset da semana"
+          - name: semana_ano_nome_atual
+            description: "Nome atual do ano na semana"
+          - name: semana_do_mes_num
+            description: "Número do dia da semana no mês"
+          - name: ano_semanal_num
+            description: "Número do ano semanal"
+          - name: mes_semanal_num
+            description: "Número do mês semanal"
+          - name: mes_semanal_nome
+            description: "Nome do mês semanal"
+          - name: mes_semanal_nome_abrev
+            description: "Nome abreviado do mês semanal"
+          - name: mes_ano_semanal_num
+            description: "Número do ano no mês semanal"
+          - name: mes_ano_semanal_nome
+            description: "Nome do ano no mês semanal"
+          - name: semana_do_mes_padrao_num
+            description: "Número do dia da semana padrão"
+          - name: semana_do_mes_ano_padrao_nome
+            description: "Nome do dia da semana padrão no ano"
+          - name: semana_do_mes_ano_padrao_num
+            description: "Número do dia da semana padrão no ano"
+          - name: quinzenal_do_mes_num
+            description: "Número do dia no quinzenal"
+          - name: quinzenal_mes_num
+            description: "Número do quinzenal no mês"
+          - name: quinzenal_mes_nome
+            description: "Nome do quinzenal no mês"
+          - name: quinzenal_mes_ano_num
+            description: "Número do quinzenal no ano"
+          - name: quinzenal_mes_ano_nome
+            description: "Nome do quinzenal no ano"
+          - name: quinzenal_indice
+            description: "Índice da quinzenal"
+          - name: quinzenal_offset
+            description: "Offset da quinzenal"
+          - name: quinzenal_mes_ano_nome_atual
+            description: "Nome atual do quinzenal no ano"
+          - name: semestre_do_ano_num
+            description: "Número do semestre do ano"
+          - name: semestre_ano_num
+            description: "Número do semestre no ano"
+          - name: semestre_ano_nome
+            description: "Nome do semestre no ano"
+          - name: semestre_indice
+            description: "Índice do semestre"
+          - name: semestre_offset
+            description: "Offset do semestre"
+          - name: semestre_ano_nome_atual
+            description: "Nome atual do semestre no ano"
+          - name: bimestre_do_ano_num
+            description: "Número do bimestre do ano"
+          - name: bimestre_ano_num
+            description: "Número do bimestre no ano"
+          - name: bimestre_ano_nome
+            description: "Nome do bimestre no ano"
+          - name: bimestre_indice
+            description: "Índice do bimestre"
+          - name: bimestre_offset
+            description: "Offset do bimestre"
+          - name: bimestre_ano_nome_atual
+            description: "Nome atual do bimestre no ano"
+          - name: feriado_nome
+            description: "Nome do feriado"
+          - name: dia_util_num
+            description: "Número do dia útil"
+          - name: dia_util_nome
+            description: "Nome do dia útil"
+          - name: estacao_ano_num
+            description: "Número da estação no ano"
+          - name: estacao_ano_nome
+            description: "Nome da estação no ano"
+          - name: mes_fechamento_num
+            description: "Número de fechamento do mês"
+          - name: mes_fechamento_nome
+            description: "Nome de fechamento do mês"
+          - name: mes_fechamento_nome_abrev
+            description: "Nome abreviado de fechamento do mês"
+          - name: ano_fechamento_num
+            description: "Número de fechamento do ano"
+          - name: mes_ano_fechamento_num
+            description: "Número de fechamento do mês no ano"
+          - name: mes_ano_fechamento_nome
+            description: "Nome de fechamento do mês no ano"
+          - name: data_futura
+            description: "Data futura"
+          - name: dia_util_do_mes
+            description: "Dia útil no mês"
+
+      - name: dim_sistema
+        description: "Tabela que contém os nomes dos sistemas."
+        columns:
+          - name: sk_sistema
+            description: "Identificador unico do sistema"
+          - name: descricao
+            description: "Nome do sistema"        
+
+      - name: dim_usuario
+        description: "Tabela que armazena informações dos usuários."
+        columns:
+          - name: sk_usuario
+            description: "Identificador único do usuário (chave substituta)."
+          - name: id
+            description: "Identificador original do usuário na fonte de dados."
+          - name: nome
+            description: "Nome completo do usuário."
+          - name: email
+            description: "Endereço de email do usuário."
+          - name: login
+            description: "Login utilizado pelo usuário no sistema."
+          - name: data_cadastro
+            description: "Data de cadastro do usuário."
+          - name: dsc_ativo
+            description: "Indica se o usuário está ativo ou inativo."
+          - name: id_sistema
+            description: "Id do sistema ao qual o usuário está associado."
+          - name: data_carga
+            description: "Data e hora da última carga do registro."
+          - name: hash_existente
+            description: "Hash calculado com base nos campos do registro para identificar alterações."
+
+      - name: dim_status
+        description: "Tabela que armazena os diferentes status do sistema."
+        columns:
+          - name: sk_status
+            description: "Identificador único do status (chave substituta)."
+          - name: id
+            description: "Identificador original do status na fonte de dados."
+          - name: Descricao
+            description: "Descrição do status."
+          - name: dsc_ativo
+            description: "Indica se o status está ativo ou inativo."
+          - name: data_carga
+            description: "Data e hora da última carga do registro."
+          - name: hash_existente
+            description: "Hash calculado com base nos campos do registro para identificar alterações."      
+      
+      - name: dim_tipo_credito
+        description: >
+          Dimensão que armazena os diferentes tipos de crédito disponíveis no sistema, com os identificadores exclusivos e suas respectivas descrições.
+        columns:
+          - name: sk_tipo_credito
+            description: >
+              Chave substituta que identifica de forma única um tipo de crédito na dimensão. 
+              Este valor é extraído da coluna `id` da tabela de origem `stg_tipo_credito`.
+            data_tests:
+              - not_null
+              - unique
+
+          - name: dsc_tipo_credito
+            description: >
+              Descrição textual do tipo de crédito, como "Consignado", "Pessoal", ou outros. 
+              Este valor é extraído da coluna `descricao` da tabela de origem `stg_tipo_credito`.
+            data_tests:
+              - not_null          
+     
+      - name: fto_processo_integrado_rpa
+        description: "Tabela fato contendo os principais indicadores e informações transacionais 
+          relacionadas aos processos, operações e pessoas no sistema. 
+          Armazena métricas detalhadas para análise e geração de insights."
+        columns:
+          - name: dat_extracao
+            description: "Data da extração dos dados do sistema de origem."
+          - name: sk_processo
+            description: "Chave substituta para identificar de forma única o processo."
+          - name: sk_operacao
+            description: "Chave substituta para identificar a operação associada ao processo."
+          - name: sk_pessoa
+            description: "Chave substituta para identificar a pessoa vinculada ao processo."
+          - name: sk_usuario
+            description: "Chave substituta para identificar o usuário responsável."
+          - name: sk_estado
+            description: "Chave substituta para identificar o estado associado ao processo."
+          - name: sk_tribunal
+            description: "Chave substituta para identificar o tribunal responsável."
+          - name: sk_dat_processo
+            description: "Chave substituta para a data em que o processo foi registrado."
+          - name: sk_hora_processo
+            description: "Chave substituta para a hora em que o processo foi registrado."
+          - name: vlr_bruto
+            description: "Valor bruto associado ao processo ou operação."
+          - name: ano_vencimento
+            description: "Ano de vencimento relacionado ao processo ou operação."
+          - name: sk_tipo_credito
+            description: "Chave substituta que identifica o tipo de crédito envolvido no processo."
+          - name: qtd_telefone
+            description: "Quantidade de telefones cadastrados para a pessoa associada ao processo."
+          - name: qtd_whatsapp
+            description: "Quantidade de números de WhatsApp cadastrados para a pessoa associada ao processo."
+          - name: qtd_email
+            description: "Quantidade de e-mails cadastrados para a pessoa associada ao processo."
+          - name: qtd_endereco
+            description: "Quantidade de endereços cadastrados para a pessoa associada ao processo."
+          - name: nome_mae_preenchido
+            description: "Indicador de preenchimento do nome da mãe para a pessoa associada ao processo (1 = preenchido, 0 = não preenchido)."
+          - name: dat_nasc_preenchido
+            description: "Indicador de preenchimento da data de nascimento para a pessoa associada ao processo (1 = preenchido, 0 = não preenchido)."
+          - name: sexo_preenchido
+            description: "Indicador de preenchimento do sexo para a pessoa associada ao processo (1 = preenchido, 0 = não preenchido)."
+
+      - name: dim_hora
+        description: >
+          Dimensão de tempo que armazena informações detalhadas sobre horários em diferentes formatos e níveis de granularidade, como hora, minuto, segundo, período (AM/PM) e turno do dia. 
+          Essa dimensão permite análises baseadas no tempo em um nível mais granular.
+
+        columns:
+          - name: sk_hora
+            description: >
+              Chave substituta que identifica de forma única um registro na dimensão `dim_hora`.
+              É usada como referência em tabelas fato para representar um horário específico.
+            data_tests:
+              - not_null
+              - unique
+
+          - name: horario_formato_24
+            description: >
+              Representação do horário no formato de 24 horas (HH:mm:ss). Por exemplo, "14:30:45" representa 2:30:45 PM.
+            data_tests:
+              - not_null
+
+          - name: horario_formato_12
+            description: >
+              Representação do horário no formato de 12 horas com o indicador AM/PM. Por exemplo, "02:30:45 PM" para 14:30:45.
+            data_tests:
+              - not_null
+
+          - name: hora_inicio
+            description: >
+              A hora exata de início (somente o valor da hora) no formato numérico. Exemplo: "14" para 14:30:45.
+
+          - name: minuto_inicio
+            description: >
+              O minuto exato de início (somente o valor do minuto) no formato numérico. Exemplo: "30" para 14:30:45.
+
+          - name: hora
+            description: >
+              Apenas o valor da hora (HH) representada em cada registro, como "14" no formato de 24 horas.
+            data_tests:
+              - not_null
+
+          - name: minuto
+            description: >
+              Apenas o valor do minuto (mm) representado em cada registro, como "30" em "14:30:45".
+            data_tests:
+              - not_null
+
+          - name: segundo
+            description: >
+              Apenas o valor do segundo (ss) representado em cada registro, como "45" em "14:30:45".
+
+          - name: periodo
+            description: >
+              Indica o período do dia correspondente ao horário, com valores como "AM" ou "PM".
+            data_tests:
+              - not_null
+
+          - name: turno
+            description: >
+              Classificação do horário em turnos do dia, como "Manhã", "Tarde", "Noite" ou "Madrugada", conforme definido pela organização.
+            data_tests:
+              - not_null
+  - name: raw_azuredevops
+    schema: raw_azuredevops
+    tables:
+      - name: detail_work_item
+  - name: ods
+    schema: ods
+    tables:
+      - name: ods_hist_entrega_sprint

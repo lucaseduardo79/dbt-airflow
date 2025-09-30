@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: raw_xpto
+    schema: raw_xpto
+    description: "Raw data from xpto system"
+    tables:
+      - name: pessoa
+        description: "Raw person data"
+      - name: usuario
+        description: "Raw user data"
+      - name: sistema
+        description: "Raw system data"
+      - name: estado
+        description: "Raw state/region data"
+      - name: historico_status
+        description: "Raw status history data"
+      - name: processo
+        description: "Raw process data"
+
+  - name: raw_crm
+    schema: raw_uscrm
+    description: "Raw data from CRM system"
+    tables:
+      - name: usuario
+        description: "Raw CRM user data"
+      - name: status_historico
+        description: "Raw status history from CRM"
+      - name: historico_processo_status
+        identifier: historicoprocessoprecatoriostatus
+        description: "Historical status of legal process records"
+
+  - name: raw_opera
+    schema: stg_opera
+    description: "Raw data from Opera system"
+    tables:
+      - name: execucoes_etapas
+        identifier: stg_opera_sql_execucoesetapas
+        description: "Stage execution data"
+      - name: etapa
+        identifier: stg_opera_sql_etapa
+        description: "Stage data"
+      - name: operacao
+        identifier: stg_opera_sql_operacao
+        description: "Operation data"
+      - name: atividade
+        identifier: stg_opera_sql_atividade
+        description: "Activity data"

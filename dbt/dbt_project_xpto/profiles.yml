@@ -1,0 +1,23 @@
+dbt_project:
+  outputs:
+    dev:
+      dbname: database_dev
+      host: your-redshift-cluster-dev.region.redshift.amazonaws.com
+      password: your-password
+      port: 5439
+      threads: 4
+      type: redshift
+      user: your-user
+      schema: ''
+    
+    prod:
+      dbname: database_prod
+      host: your-redshift-cluster-prod.region.redshift.amazonaws.com
+      password: your-password
+      port: 5439
+      threads: 4
+      type: redshift
+      user: your-user
+      schema: ''
+  
+  target: dev
